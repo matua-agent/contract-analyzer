@@ -157,12 +157,12 @@ export default function ContractAnalyzer() {
     <div className="min-h-screen bg-gray-950 text-gray-100">
       {/* Header */}
       <div className="border-b border-gray-800 bg-gray-900">
-        <div className="max-w-5xl mx-auto px-6 py-5">
-          <div className="flex items-start justify-between">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5">
+          <div className="flex flex-col sm:flex-row items-start justify-between gap-3">
             <div>
               <div className="flex items-center gap-3 mb-1">
                 <span className="text-2xl">📋</span>
-                <h1 className="text-xl font-bold text-white">Contract Analyzer</h1>
+                <h1 className="text-lg sm:text-xl font-bold text-white">Contract Analyzer</h1>
                 <span className="text-xs bg-violet-900 text-violet-300 border border-violet-700 px-2 py-0.5 rounded-full font-mono">
                   Claude Haiku
                 </span>
@@ -186,10 +186,10 @@ export default function ContractAnalyzer() {
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-6 py-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {/* Input section */}
         <div className="mb-6">
-          <div className="flex items-center justify-between mb-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-3 gap-2">
             <label className="text-sm font-medium text-gray-300">Contract Text</label>
             <div className="flex items-center gap-3">
               <span className="text-xs text-gray-500 font-mono">
@@ -212,11 +212,11 @@ export default function ContractAnalyzer() {
             className="w-full h-64 bg-gray-900 border border-gray-700 rounded-xl p-4 text-sm text-gray-200 placeholder-gray-600 focus:outline-none focus:border-violet-500 resize-y font-mono leading-relaxed"
           />
 
-          <div className="mt-3 flex items-center gap-3">
+          <div className="mt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <button
               onClick={analyze}
               disabled={loading || contractText.trim().length < 50}
-              className="px-6 py-2.5 bg-violet-600 hover:bg-violet-500 disabled:bg-gray-700 disabled:text-gray-500 text-white font-medium rounded-lg text-sm transition-colors flex items-center gap-2"
+              className="px-6 py-3 sm:py-2.5 bg-violet-600 hover:bg-violet-500 disabled:bg-gray-700 disabled:text-gray-500 text-white font-medium rounded-lg text-sm transition-colors flex items-center gap-2"
             >
               {loading ? (
                 <>
@@ -287,12 +287,12 @@ export default function ContractAnalyzer() {
 
             {/* Tabs */}
             <div className="border-b border-gray-800">
-              <div className="flex gap-0">
+              <div className="flex gap-0 overflow-x-auto">
                 {(["overview", "risks", "obligations", "negotiate"] as const).map((tab) => (
                   <button
                     key={tab}
                     onClick={() => setActiveTab(tab)}
-                    className={`px-5 py-3 text-sm font-medium border-b-2 transition-colors ${
+                    className={`px-3 sm:px-5 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
                       activeTab === tab
                         ? "border-violet-500 text-violet-400"
                         : "border-transparent text-gray-500 hover:text-gray-300"
